@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Philips PG-2004 Audio Player</title>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="retro-wrap">
+  <div class="chassis">
+
+    <div class="file-row">
+      <label class="file-btn" for="rFileInput">LOAD TAPE</label>
+      <input type="file" id="rFileInput" accept="audio/*,video/mp4,.mp4,.m4a">
+    </div>
+
+    <div class="brand-bar">
+      <div class="brand">PHILIPS</div>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div class="badges">
+          <div class="rbadge" id="rLoopBadge">LOOP</div>
+          <div class="rbadge" id="rMuteBadge">MUTE</div>
+        </div>
+        <div class="indicator" id="recLight"></div>
+      </div>
+      <div class="model">PG-2004</div>
+    </div>
+
+    <div class="display-panel">
+      <div class="track-display" id="rTrackName">NO TAPE LOADED</div>
+      <div class="time-display" id="rTimeDisplay">00:00</div>
+      <div class="time-sub">
+        <span>ELAPSED</span>
+        <span id="rDurDisplay">/ 00:00</span>
+      </div>
+      <div class="vu-row" id="vuRow"></div>
+    </div>
+
+    <div class="tape-deck">
+      <div class="reel" id="reelL"><div class="reel-inner"></div></div>
+      <div class="tape-progress">
+        <div class="tape-label">PLAYBACK POSITION</div>
+        <div class="tape-track" id="tapeTrack">
+          <div class="tape-fill" id="tapeFill"></div>
+        </div>
+      </div>
+      <div class="reel" id="reelR"><div class="reel-inner"></div></div>
+    </div>
+
+    <div class="controls-row">
+      <button class="btn" id="rSkipBack" title="Back 10s (←)">|&lt;&lt;</button>
+      <button class="btn" id="rMuteBtn" title="Mute (M)">MUTE</button>
+      <button class="btn play-btn" id="rPlayBtn" title="Play (Space)">PLAY</button>
+      <button class="btn" id="rLoopBtn" title="Loop (L)">LOOP</button>
+      <button class="btn" id="rSkipFwd" title="Fwd 10s (→)">&gt;&gt;|</button>
+    </div>
+
+    <div class="knobs-row">
+      <div class="knob-group">
+        <div class="knob-label">VOLUME <span id="rVolVal">80%</span></div>
+        <input type="range" class="retro-range" id="rVolSlider" min="0" max="1" step="0.01" value="0.8">
+      </div>
+      <div class="knob-group">
+        <div class="knob-label">SPEED <span id="rSpeedVal">1.00x</span></div>
+        <input type="range" class="retro-range" id="rSpeedSlider" min="0.25" max="3" step="0.05" value="1">
+      </div>
+    </div>
+
+    <div class="bottom-row">
+      <div class="hint">SPACE=PLAY &nbsp;·&nbsp; M=MUTE &nbsp;·&nbsp; L=LOOP &nbsp;·&nbsp; ARROWS=SKIP/VOL</div>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
